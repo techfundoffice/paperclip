@@ -23,11 +23,13 @@ export default defineConfig(({ mode }) => ({
     },
   },
   server: {
-    port: 5173,
+    host: "0.0.0.0",
+    port: 5000,
+    allowedHosts: true,
     watch: createUiDevWatchOptions(process.cwd()),
     proxy: {
       "/api": {
-        target: "http://localhost:3100",
+        target: "http://localhost:8000",
         ws: true,
       },
     },
